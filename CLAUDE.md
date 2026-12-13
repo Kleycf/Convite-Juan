@@ -23,7 +23,7 @@ A digital baby-shower invitation ("Chá de Bebê do Juan", 10 Jan 2027). Two ind
 - Partner fields are optional, but if one of name/RG is filled the other becomes required.
 - Backend layout: `site/api/_lib.js` (shared; the `_` prefix keeps it from becoming a route), `rsvp.js` (POST, public), `export.js` (GET CSV / `?resumo=1` totals / DELETE purge, all behind `Authorization: Bearer $ADMIN_PASSWORD`), and `site/admin.html` as its UI. The Redis client uses `automaticDeserialization: false`, so values come back as raw strings and HGETALL may return a flat array (see `toObj` in `export.js`). Env vars: `KV_REST_API_URL`/`KV_REST_API_TOKEN` (or `UPSTASH_REDIS_REST_*`) and `ADMIN_PASSWORD`.
 - Privacy constraint: RGs are stored only in Redis, behind the admin password, and are meant to be purged after the event (button in `/admin`). Never log or expose them elsewhere.
-- Open Graph URLs and `convite.ics` hardcode `https://cha-do-principe-juan.vercel.app`; change both if the domain changes. Calendar times are in `CFG.inicio`/`CFG.fim` and duplicated in `convite.ics` (end time 19h is an estimate).
+- Open Graph URLs and `convite.ics` hardcode `https://convite-juan-site.vercel.app`; change both if the domain changes. Calendar times are in `CFG.inicio`/`CFG.fim` and duplicated in `convite.ics` (end time 19h is an estimate).
 
 ## Video pipeline (`scripts/`)
 

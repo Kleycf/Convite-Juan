@@ -133,7 +133,7 @@ const CFG = {
 - Hoje a página está publicada como artifact do Claude: https://claude.ai/artifact/YDxcDHQUpnu13uL4sshyuX (pública, "Qualquer pessoa com o link").
 - Arquivos publicados: `index.html`, `convite.mp4`, `poster.jpg`, `poster_end.jpg`.
 - Envio aos convidados: o vídeo `convite_juan.mp4` + texto + link, por lista de transmissão ou grupo do WhatsApp.
-- **Em andamento: migrar a hospedagem para a Vercel** (`https://cha-do-principe-juan.vercel.app`; se esse nome não estiver livre, troque as URLs do Open Graph no `index.html` e no `convite.ics`) (seção abaixo). Quando o link da Vercel estiver no ar, ele passa a ser o link enviado aos convidados.
+- **Em andamento: migrar a hospedagem para a Vercel** (`https://convite-juan-site.vercel.app`; se esse nome não estiver livre, troque as URLs do Open Graph no `index.html` e no `convite.ics`) (seção abaixo). Quando o link da Vercel estiver no ar, ele passa a ser o link enviado aos convidados.
 
 ## Hospedagem na Vercel
 
@@ -162,7 +162,7 @@ Os caminhos do `index.html` já são relativos (`convite.mp4`, `poster.jpg`...),
    - **Root Directory:** `site`
    - **Build Command:** vazio · **Output Directory:** vazio (ou `.`)
 4. **Deploy.** A Vercel gera um endereço `https://<nome-do-projeto>.vercel.app`.
-5. Se quiser um nome melhor, troque em **Settings → Domains** (ex.: `cha-do-principe-juan.vercel.app`, se estiver livre) ou ligue um domínio próprio.
+5. Se quiser um nome melhor, troque em **Settings → Domains** (ex.: `convite-juan-site.vercel.app`, se estiver livre) ou ligue um domínio próprio.
 
 ### Opção B – Pela linha de comando
 
@@ -235,7 +235,7 @@ ffmpeg -ss 24 -i referencia/convite_juan.mp4 -frames:v 1 -filter_complex \
 Você está convidado(a) para o Chá de Bebê do Juan! 💙
 📅 10 de janeiro de 2027, a partir das 15h
 📍 Av. Moinho Fabrini, nº 339 – Condomínio Gran Village, Salão de Festas – SBC/SP
-Toque no link para ver o convite, descobrir o seu tamanho de fralda e confirmar presença: https://cha-do-principe-juan.vercel.app
+Toque no link para ver o convite, descobrir o seu tamanho de fralda e confirmar presença: https://convite-juan-site.vercel.app
 ```
 
 ### Observações
