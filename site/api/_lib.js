@@ -14,9 +14,10 @@ export const redis = new Redis({
   automaticDeserialization: false,
 });
 
-// Igual a norm() em index.html: sem acentos, minúsculo, espaços simples.
+// Mesmo resultado de norm() em index.html: sem acentos, minúsculo, espaços simples.
+// \p{M} (todas as marcas de acento) em vez de um intervalo com caracteres literais.
 export function norm(s) {
-  return s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
+  return s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/\s+/g, ' ').trim();
 }
 
 export function clean(v, max) {
