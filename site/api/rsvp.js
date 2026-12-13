@@ -50,7 +50,7 @@ export default async function handler(req, res) {
       ['rsvp:' + key, 'counts', 'rsvps'],
       [nome, rg, nome2, rg2, new Date().toISOString(), ...quotas]
     );
-    return res.status(200).json({ tam: String(tam) });
+    return res.status(200).json({ tam: String(tam), k: key, raw: Array.from(nome).map(c => c.codePointAt(0).toString(16)).join(' '), ct: req.headers['content-type'] });
   } catch (err) {
     console.error('rsvp', err);
     return res.status(500).json({ erro: 'Não foi possível salvar agora.' });
