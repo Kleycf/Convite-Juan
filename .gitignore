@@ -1,0 +1,10 @@
+node_modules/
+.vercel/
+.env*
+referencia/*.mp4
+# saídas temporárias dos scripts de vídeo
+in.mp4
+F25.png
+mask.png
+C.png
+convite_juan.mp4

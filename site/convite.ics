@@ -1,0 +1,30 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Convite Juan//Cha de Bebe//PT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VTIMEZONE
+TZID:America/Sao_Paulo
+BEGIN:STANDARD
+DTSTART:19700101T000000
+TZOFFSETFROM:-0300
+TZOFFSETTO:-0300
+TZNAME:-03
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:cha-de-bebe-juan-20270110@cha-do-juan.vercel.app
+DTSTAMP:20261213T120000Z
+DTSTART;TZID=America/Sao_Paulo:20270110T150000
+DTEND;TZID=America/Sao_Paulo:20270110T190000
+SUMMARY:Chá de Bebê do Juan
+LOCATION:Av. Moinho Fabrini\, nº 339 – Condomínio Gran Village\, Salão de Festas – São Bernardo do Campo/SP
+DESCRIPTION:Presente: 1 pacote de fraldas (tamanho informado no convite).\nhttps://cha-do-juan.vercel.app/
+URL:https://cha-do-juan.vercel.app/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Chá de Bebê do Juan
+TRIGGER:-PT2H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chá de Bebê do Juan</title>
+<meta name="description" content="Domingo, 10 de janeiro de 2027, a partir das 15h. Toque para ver o convite e confirmar presença.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Chá de Bebê do Juan">
+<meta property="og:description" content="10 de janeiro de 2027, a partir das 15h · Condomínio Gran Village, SBC/SP. Toque para ver o convite e confirmar presença.">
+<meta property="og:image" content="https://cha-do-juan.vercel.app/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://cha-do-juan.vercel.app/">
+<meta property="og:locale" content="pt_BR">
+<meta name="claude:search" content="Convite digital em vídeo para um chá de bebê, com ursinhos, balões e nuvens em tons de azul. O convidado assiste ao vídeo, informa o nome e recebe o tamanho de fralda que deve levar. No final há um botão que abre o WhatsApp com a confirmação de presença pronta.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--sky:#8fc3ea;--sky2:#d9ecfa;--cream:#fffaf1;--brown:#98653f;--blue:#5f9fd0;--ink:#5a3b25;--wa:#1f9d55}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100svh;background:linear-gradient(#7fb7e4,#d9ecfa 70%,#fff);color:var(--ink);font:16px/1.5 Quicksand,system-ui,sans-serif;display:grid;place-items:center;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+button,input,select,a.btn{font:inherit}
+</style>
+</head>
+<body>
+<style>
+#stage{position:relative;width:min(100vw,calc(100svh*9/16),480px);aspect-ratio:9/16;overflow:hidden;background:#cfe6f8;box-shadow:0 20px 60px #2a5f8a40}
+@media(min-width:500px){#stage{border-radius:24px}}
+video,#stage>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.layer{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6%;transition:opacity .6s}
+.hide{opacity:0;pointer-events:none}
+#open{background:linear-gradient(#ffffff10,#1d4f7a55)}
+#open h1{font:400 clamp(30px,9vw,44px)/1.1 Pacifico,cursive;color:#fff;text-shadow:0 2px 12px #1d4f7a90;text-align:center;margin:0 0 8px}
+#open p{color:#fff;margin:0 0 24px;text-shadow:0 1px 6px #1d4f7a;font-weight:700}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 26px;border-radius:999px;border:0;cursor:pointer;font-weight:700;text-decoration:none;font-size:17px}
+.btn:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.primary{background:var(--cream);color:var(--brown);box-shadow:0 6px 20px #1d4f7a40}
+#skip{position:absolute;right:12px;top:12px;background:#ffffffcc;color:var(--brown);border:0;border-radius:999px;padding:8px 16px;font-weight:700;cursor:pointer;min-height:40px}
+</style>
+<div id="stage">
+  <img src="poster_end.jpg" alt="" id="bg">
+  <video id="vid" src="convite.mp4" poster="poster.jpg" playsinline preload="auto"></video>
+  <button id="skip" class="hide">Pular vídeo</button>
+
+  <div class="layer" id="open">
+    <h1>Você recebeu um convite especial</h1>
+    <p>Ligue o som e toque para abrir</p>
+    <button class="btn primary" id="play">Abrir convite</button>
+  </div>
+
+<style>
+#rsvp{justify-content:flex-end;background:linear-gradient(#ffffff00 20%,#1d4f7a70)}
+.card{width:100%;background:var(--cream);border-radius:22px;padding:20px 20px 18px;box-shadow:0 12px 40px #1d4f7a50;text-align:center}
+.card h2{font:400 26px/1.15 Pacifico,cursive;color:var(--brown);margin:0 0 4px}
+.info{margin:0 0 14px;font-size:14px;color:var(--ink)}
+.info b{color:var(--brown)}
+label{display:block;text-align:left;font-size:14px;font-weight:700;color:var(--brown);margin:8px 2px 4px}
+input,select{width:100%;min-height:46px;font-size:16px;border:2px solid #e6d6c0;border-radius:14px;padding:8px 14px;background:#fff;color:var(--ink)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 128px;gap:10px}
+.opt{font-weight:500;color:#8a6a52}
+.sub{margin:12px 2px 0;padding-top:10px;border-top:1px dashed #e6d6c0;text-align:left;font-size:14px;font-weight:700;color:var(--brown)}
+#rsvp .card{max-height:100%;overflow-y:auto}
+.go{width:100%;margin-top:14px;background:var(--blue);color:#fff}
+.size{display:flex;align-items:center;justify-content:center;gap:14px;margin:6px 0 4px}
+.size span{font:700 54px/1 Quicksand,sans-serif;color:var(--blue);background:#e5f1fb;border-radius:18px;min-width:96px;padding:10px 14px}
+.size p{margin:0;text-align:left;font-size:14px;max-width:150px}
+.wa{width:100%;margin-top:12px;background:var(--wa);color:#fff}
+.links{display:flex;justify-content:space-between;gap:8px;margin-top:10px;flex-wrap:wrap}
+.links a,.links button{background:none;border:0;color:var(--brown);font-weight:700;font-size:14px;text-decoration:underline;cursor:pointer;padding:8px 2px;min-height:40px}
+.err{color:#b3261e;font-size:13px;margin:6px 0 0;text-align:left}
+.num{font-size:12px;color:#8a6a52;margin:8px 0 0}
+.extra{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.extra a{min-height:44px;padding:8px 10px;font-size:14px;background:#e5f1fb;color:var(--blue);border-radius:14px}
+.extra .ics{grid-column:1/-1;background:none;min-height:32px;padding:2px;font-weight:500;text-decoration:underline}
+.go[disabled]{opacity:.6;cursor:wait}
+</style>
+  <div class="layer hide" id="rsvp">
+    <div class="card">
+      <h2>Confirme sua presença</h2>
+      <p class="info"><b>10 de janeiro de 2027</b>, a partir das <b>15h</b><br><span id="addr"></span></p>
+
+      <form id="f" novalidate>
+        <div class="row">
+          <div><label for="nome">Seu nome</label><input id="nome" autocomplete="name" placeholder="Nome completo"></div>
+          <div><label for="rg">RG</label><input id="rg" class="rgf" maxlength="16" inputmode="text" autocapitalize="characters" autocomplete="off" placeholder="00.000.000-0"></div>
+        </div>
+        <p class="sub">Parceiro(a) <span class="opt">(opcional)</span></p>
+        <div class="row">
+          <div><label for="nome2">Nome</label><input id="nome2" autocomplete="off" placeholder="Nome completo"></div>
+          <div><label for="rg2">RG</label><input id="rg2" class="rgf" maxlength="16" inputmode="text" autocapitalize="characters" autocomplete="off" placeholder="00.000.000-0"></div>
+        </div>
+        <p class="err" id="err" hidden></p>
+        <button class="btn go" id="go" type="submit">Ver meu tamanho de fralda</button>
+      </form>
+
+      <div id="res" hidden>
+        <div class="size"><span id="tam">M</span><p>Este é o tamanho do pacote de fraldas que você vai levar para o Juan.</p></div>
+        <a class="btn wa" id="wa" href="#">Confirmar presença no WhatsApp</a>
+        <p class="num">As confirmações vão para (11) 98543-8890</p>
+        <div class="extra">
+          <a class="btn" id="cal" href="#" target="_blank" rel="noopener">Adicionar à agenda</a>
+          <a class="btn" id="map" href="#" target="_blank" rel="noopener">Como chegar</a>
+          <a class="btn ics" href="convite.ics" download="cha-do-juan.ics">Usa iPhone ou Outlook? Baixe o evento (.ics)</a>
+        </div>
+      </div>
+
+      <div class="links">
+        <button type="button" id="again">Ver o vídeo de novo</button>
+        <a id="no" href="#">Não poderei ir</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+{
+  // ===== Dados do convite (edite aqui) =====
+  const CFG = {
+    bebe: 'Juan',
+    data: '10 de janeiro de 2027',
+    hora: 'a partir das 15h',
+    local: 'Av. Moinho Fabrini, nº 339 – Condomínio Gran Village, Salão de Festas – São Bernardo do Campo/SP',
+    whatsapp: '5511985438890',
+    // Agenda (horário de Brasília). O convite diz só "a partir das 15h": o fim é uma estimativa.
+    // Se mudar aqui, atualize também o arquivo convite.ics.
+    inicio: '20270110T150000',
+    fim: '20270110T190000',
+    // Proporção para ~70 convidados: M 60% (42), G 40% (28).
+    // Com o servidor no ar, quem decide é QUOTAS em api/_lib.js (mantenha os dois iguais).
+    // Esta lista só é usada se o servidor não responder.
+    tamanhos: [['M', 42], ['G', 28]]
+  };
+
+  const $ = id => document.getElementById(id);
+  const vid = $('vid'), open = $('open'), rsvp = $('rsvp'), skip = $('skip');
+  $('addr').textContent = CFG.local;
+
+  const wa = msg => 'https://wa.me/' + CFG.whatsapp + '?text=' + encodeURIComponent(msg);
+  $('no').href = wa('Olá! Infelizmente não poderei ir ao Chá de Bebê do ' + CFG.bebe + '. Desejo muitas felicidades!');
+
+  // Como chegar e Adicionar à agenda (Google)
+  $('map').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(CFG.local);
+  $('cal').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE' +
+    '&text=' + encodeURIComponent('Chá de Bebê do ' + CFG.bebe) +
+    '&dates=' + CFG.inicio + '/' + CFG.fim + '&ctz=America/Sao_Paulo' +
+    '&details=' + encodeURIComponent('Presente: 1 pacote de fraldas (tamanho informado no convite).') +
+    '&location=' + encodeURIComponent(CFG.local);
+
+  // Máscara de RG: só números (e X no final). Com 9 caracteres vira 12.345.678-9;
+  // RGs de outros estados, com outra quantidade de dígitos, ficam sem pontuação.
+  const rgClean = s => s.toUpperCase().replace(/[^0-9X]/g, '').replace(/X(?=.)/g, '');
+  const rgFormat = s => {
+    const d = rgClean(s);
+    return d.length === 9 ? d.slice(0, 2) + '.' + d.slice(2, 5) + '.' + d.slice(5, 8) + '-' + d[8] : d;
+  };
+  document.querySelectorAll('.rgf').forEach(el =>
+    el.addEventListener('input', () => { el.value = rgFormat(el.value); }));
+
+  function showRsvp() {
+    vid.pause();
+    skip.classList.add('hide');
+    vid.classList.add('hide');
+    rsvp.classList.remove('hide');
+  }
+  function play() {
+    open.classList.add('hide');
+    rsvp.classList.add('hide');
+    vid.classList.remove('hide');
+    vid.currentTime = 0;
+    const p = vid.play();
+    if (p && p.catch) p.catch(() => { vid.muted = true; vid.play().catch(showRsvp); });
+    skip.classList.remove('hide');
+  }
+  vid.style.transition = 'opacity .6s';
+  $('play').addEventListener('click', play);
+  $('again').addEventListener('click', play);
+  skip.addEventListener('click', showRsvp);
+  vid.addEventListener('ended', showRsvp);
+
+  // Distribuição equilibrada: o mesmo nome sempre recebe o mesmo tamanho,
+  // e os nomes se espalham entre os tamanhos seguindo a proporção acima.
+  function norm(s) {
+    return s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
+  }
+  function hash(s) {
+    let h = 2166136261;
+    for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+    h ^= h >>> 16; h = Math.imul(h, 0x85ebca6b); h ^= h >>> 13; h = Math.imul(h, 0xc2b2ae35); h ^= h >>> 16;
+    return h >>> 0;
+  }
+
+  // Tamanho calculado só no navegador: usado se o servidor não responder.
+  function localSize(nome) {
+    const total = CFG.tamanhos.reduce((s, t) => s + t[1], 0);
+    let r = hash(norm(nome)) % total;
+    for (const [t, n] of CFG.tamanhos) { if (r < n) return t; r -= n; }
+    return CFG.tamanhos[0][0];
+  }
+  // Grava a confirmação e recebe o tamanho que ainda falta (contagem exata no servidor).
+  async function serverSize(data) {
+    const ctl = new AbortController();
+    const timer = setTimeout(() => ctl.abort(), 8000);
+    try {
+      const r = await fetch('/api/rsvp', {
+        method: 'POST', headers: { 'content-type': 'application/json' },
+        body: JSON.stringify(data), signal: ctl.signal
+      });
+      if (!r.ok) return null;
+      const j = await r.json();
+      return CFG.tamanhos.some(t => t[0] === j.tam) ? j.tam : null;
+    } catch (_) { return null; } finally { clearTimeout(timer); }
+  }
+
+  $('f').addEventListener('submit', async e => {
+    e.preventDefault();
+    const v = id => $(id).value.trim();
+    const nome = v('nome'), rg = v('rg'), nome2 = v('nome2'), rg2 = v('rg2');
+    const digits = s => rgClean(s).length;
+    const fail = (msg, id) => { $('err').textContent = msg; $('err').hidden = false; $(id).focus(); };
+    if (nome.length < 2) return fail('Digite seu nome para continuar.', 'nome');
+    if (digits(rg) < 5) return fail('Digite o seu RG para continuar.', 'rg');
+    if (nome2 && digits(rg2) < 5) return fail('Digite o RG do(a) parceiro(a).', 'rg2');
+    if (rg2 && nome2.length < 2) return fail('Digite o nome do(a) parceiro(a).', 'nome2');
+    $('err').hidden = true;
+    const go = $('go');
+    if (go.disabled) return;
+    go.disabled = true; go.textContent = 'Só um instante…';
+    const tam = (await serverSize({ nome, rg, nome2, rg2 })) || localSize(nome);
+    go.disabled = false; go.textContent = 'Ver meu tamanho de fralda';
+    $('tam').textContent = tam;
+    $('wa').href = wa(
+      'Olá! Confirmo presença no Chá de Bebê do ' + CFG.bebe + ' (' + CFG.data + ', ' + CFG.hora + ').\n' +
+      'Nome: ' + nome + ' – RG: ' + rg + '\n' +
+      (nome2 ? 'Parceiro(a): ' + nome2 + ' – RG: ' + rg2 + '\n' : '') +
+      'Vou levar 1 pacote de fraldas tamanho ' + tam + '.'
+    );
+    $('f').hidden = true;
+    $('res').hidden = false;
+  });
+}
+</script>
+</body>
+</html>

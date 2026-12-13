@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Confirmações – Chá de Bebê do Juan</title>
+<style>
+:root{color-scheme:light;--brown:#98653f;--blue:#5f9fd0;--ink:#5a3b25;--cream:#fffaf1}
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;background:linear-gradient(#7fb7e4,#d9ecfa 70%,#fff);color:var(--ink);font:16px/1.5 Quicksand,system-ui,sans-serif;display:grid;place-items:center;padding:16px}
+main{width:min(100%,440px);background:var(--cream);border-radius:22px;padding:22px;box-shadow:0 12px 40px #1d4f7a50}
+h1{font-size:22px;color:var(--brown);margin:0 0 12px}
+label{display:block;font-weight:700;color:var(--brown);font-size:14px;margin-bottom:4px}
+input{width:100%;min-height:46px;font:inherit;border:2px solid #e6d6c0;border-radius:14px;padding:8px 14px}
+button{font:inherit;font-weight:700;min-height:46px;width:100%;border:0;border-radius:999px;margin-top:12px;cursor:pointer;background:var(--blue);color:#fff}
+button.danger{background:none;color:#b3261e;text-decoration:underline;min-height:40px}
+button:disabled{opacity:.6;cursor:wait}
+.msg{font-size:14px;margin:10px 0 0;color:#b3261e}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 0}
+.stats div{background:#e5f1fb;border-radius:14px;padding:10px;text-align:center}
+.stats b{display:block;font-size:28px;color:var(--blue);line-height:1.1}
+.stats span{font-size:13px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Confirmações do chá</h1>
+
+  <form id="login">
+    <label for="pw">Senha</label>
+    <input id="pw" type="password" autocomplete="current-password" required>
+    <button id="enter">Entrar</button>
+    <p class="msg" id="lmsg" hidden></p>
+  </form>
+
+  <section id="panel" hidden>
+    <div class="stats" id="stats"></div>
+    <button id="csv">Baixar lista (CSV para Excel)</button>
+    <button id="reload" style="background:#e5f1fb;color:var(--blue)">Atualizar números</button>
+    <button id="purge" class="danger">Apagar todos os dados</button>
+    <p class="msg" id="pmsg" hidden></p>
+  </section>
+</main>
+
+<script>
+{
+  // A senha fica só na memória desta aba: recarregar a página pede de novo.
+  let pw = '';
+  const $ = id => document.getElementById(id);
+  const api = (q = '', opt = {}) =>
+    fetch('/api/export' + q, { ...opt, headers: { authorization: 'Bearer ' + pw } });
+  const say = (id, t) => { $(id).textContent = t; $(id).hidden = !t; };
+
+  async function loadStats() {
+    const r = await api('?resumo=1');
+    if (r.status === 401) throw new Error('Senha incorreta.');
+    if (!r.ok) throw new Error('Erro ao carregar (' + r.status + ').');
+    const d = await r.json();
+    const box = (n, t) => '<div><b>' + n + '</b><span>' + t + '</span></div>';
+    $('stats').innerHTML =
+      box(d.confirmacoes, 'confirmações') + box(d.pessoas, 'pessoas (com parceiros)') +
+      Object.keys(d.cotas).map(t => box(d.tamanhos[t] + ' / ' + d.cotas[t], 'pacotes ' + t)).join('');
+  }
+
+  $('login').addEventListener('submit', async e => {
+    e.preventDefault();
+    pw = $('pw').value;
+    $('enter').disabled = true; say('lmsg', '');
+    try {
+      await loadStats();
+      $('login').hidden = true; $('panel').hidden = false;
+    } catch (err) { pw = ''; say('lmsg', err.message); }
+    $('enter').disabled = false;
+  });
+
+  $('reload').addEventListener('click', () => loadStats().then(() => say('pmsg', ''), err => say('pmsg', err.message)));
+
+  $('csv').addEventListener('click', async () => {
+    say('pmsg', '');
+    const r = await api();
+    if (!r.ok) return say('pmsg', 'Erro ao baixar (' + r.status + ').');
+    const url = URL.createObjectURL(await r.blob());
+    const a = Object.assign(document.createElement('a'), { href: url, download: 'confirmacoes-cha-do-juan.csv' });
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 5000);
+  });
+
+  $('purge').addEventListener('click', async () => {
+    if (!confirm('Apagar TODAS as confirmações, RGs e contagens? Não dá para desfazer. Baixe o CSV antes, se precisar.')) return;
+    const r = await api('', { method: 'DELETE' });
+    if (!r.ok) return say('pmsg', 'Erro ao apagar (' + r.status + ').');
+    const d = await r.json();
+    say('pmsg', d.apagados + ' confirmações apagadas.');
+    loadStats().catch(() => {});
+  });
+}
+</script>
+</body>
+</html>
